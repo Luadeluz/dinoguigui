@@ -941,11 +941,84 @@
         }
 
         @media (max-width: 768px) {
-            .dino-3d-container { transform: scale(0.8) translateX(-50%); }
-            .speech-bubble-3d { width: 300px; right: 5%; }
-            .bubble-3d { font-size: 1.5rem; padding: 20px; }
-            .advanced-controls { padding: 10px; gap: 10px; bottom: 10px; }
-            .control-btn { min-width: auto; width: 48%; padding: 12px; font-size: 0.9rem; }
+            /* LAYOUT VERTICAL (PILHA) */
+            .scene-container { width: 100%; height: 100%; border-radius: 0; border: none; }
+
+            /* 1. BALÕES NO TOPO (LEGENDA) */
+            .speech-bubble-3d { 
+                width: 90%; 
+                top: 5%; 
+                left: 50%; 
+                right: auto;
+                transform: translateX(-50%);
+                z-index: 200;
+            }
+            .bubble-3d { 
+                font-size: 1.2rem; 
+                padding: 15px; 
+                text-align: center;
+                transform: none !important; /* Remove rotação 3D para leitura fácil */
+            }
+            .bubble-3d.active {
+                animation: bubbleFloatMobile 3s ease-in-out infinite !important;
+            }
+
+            /* 2. DINO CENTRALIZADO */
+            .dino-3d-container { 
+                left: 50%;
+                margin-left: -140px; /* Centraliza compensando a largura */
+                width: 280px;
+                height: 280px;
+                bottom: 22%;
+                transform: none; /* Base limpa, animação controla o resto */
+            }
+
+            /* 3. CONTROLES EM GRADE (GRID) - MAIS ORGANIZADO */
+            .advanced-controls { 
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                max-width: 100%;
+                transform: none !important;
+                border-radius: 20px 20px 0 0;
+                padding: 10px;
+                
+                /* Configuração de Grid */
+                display: grid;
+                grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+                gap: 8px;
+                
+                /* Visual */
+                background: rgba(22, 33, 62, 0.98);
+                border-top: 2px solid rgba(255,255,255,0.2);
+            }
+
+            .control-btn { 
+                width: 100%;
+                min-width: 0;
+                padding: 12px 5px; 
+                font-size: 0.85rem;
+                white-space: nowrap;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            /* O último botão (Recado Especial) ocupa a linha toda para destaque */
+            .control-btn:last-child {
+                grid-column: 1 / -1;
+                background: linear-gradient(145deg, #FF4444, #C71585);
+            }
+            
+            /* Ajustes extras */
+            .ship { bottom: 120px; transform: scale(0.5); }
+            .ground { height: 30%; }
+            
+            /* Animação simplificada para mobile */
+            @keyframes bubbleFloatMobile {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
         }
 
         /* ANIMAÇÃO DE BORBULHAS */
